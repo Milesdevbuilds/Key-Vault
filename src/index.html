@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Key Vault</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+
+  <main id="lockView" class="lock hidden">
+    <svg class="keyhole" viewBox="0 0 64 96" aria-hidden="true">
+      <rect x="2" y="2" width="60" height="92" rx="16" class="kh-plate"/>
+      <circle cx="32" cy="38" r="12" class="kh-hole"/>
+      <path d="M27 46h10l4 24H23z" class="kh-hole"/>
+    </svg>
+    <h1 class="lock-title">Key Vault</h1>
+    <p id="lockSub" class="lock-sub">Enter your master password</p>
+
+    <form id="lockForm" class="lock-form" autocomplete="off">
+      <label class="sr-only" for="pw">Master password</label>
+      <input id="pw" type="password" placeholder="Master password" autocomplete="off" required>
+      <label class="sr-only" for="pw2">Repeat master password</label>
+      <input id="pw2" type="password" class="hidden" placeholder="Repeat master password" autocomplete="off">
+      <p id="lockHint" class="lock-hint hidden">At least 8 characters. There is no way to recover a forgotten password, so keep it somewhere safe.</p>
+      <p id="lockErr" class="lock-err" role="alert"></p>
+      <button id="lockBtn" type="submit" class="btn btn-primary btn-wide">Unlock</button>
+    </form>
+  </main>
+
+  <div id="appView" class="app hidden">
+    <header class="bar">
+      <div>
+        <h1 class="wordmark">Key Vault</h1>
+        <p id="count" class="count"></p>
+      </div>
+      <div class="bar-actions">
+        <button id="addBtn" class="btn btn-brass" type="button">Add key</button>
+        <button id="lockNow" class="btn" type="button">Lock</button>
+      </div>
+    </header>
+
+    <div class="finder">
+      <label class="sr-only" for="q">Search keys</label>
+      <input id="q" type="search" placeholder="Search by name or tag" autocomplete="off">
+      <div id="tags" class="chips" role="group" aria-label="Filter by tag"></div>
+    </div>
+
+    <ul id="list" class="list" aria-label="Stored keys"></ul>
+  </div>
+
+  <dialog id="form" class="sheet">
+    <form id="addForm" method="dialog" autocomplete="off">
+      <h2 class="sheet-title">Add a key</h2>
+      <label for="fName">Name</label>
+      <input id="fName" placeholder="OPENAI_API_KEY" spellcheck="false" required>
+      <label for="fTag">Tag <span class="opt">(optional)</span></label>
+      <input id="fTag" placeholder="OpenAI" list="tagList">
+      <datalist id="tagList"></datalist>
+      <label for="fVal">Value</label>
+      <input id="fVal" type="password" placeholder="Paste the key" spellcheck="false" required>
+      <div class="sheet-actions">
+        <button id="cancelBtn" class="btn" type="button">Cancel</button>
+        <button id="saveBtn" class="btn btn-primary" type="submit">Save key</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
