@@ -2,6 +2,10 @@
   "name": "key-vault",
   "version": "1.0.0",
   "private": true,
-  "scripts": { "tauri": "tauri" },
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
   "devDependencies": { "@tauri-apps/cli": "^2" }
 }

@@ -13,18 +13,22 @@ Key Vault is a simple place to keep all your API keys so you can find and copy t
 	•	Show / hide values so nothing sits on screen
 	•	Add and delete keys
 
-Try it
+Run it
 
-Download this repo and open key-vault.html in your browser.
+Key Vault is a Tauri desktop app. You need Node.js and the Rust toolchain (https://tauri.app/start/prerequisites/).
 
-⚠️ Right now this is a UI preview. Nothing is saved or encrypted yet, so please don't paste real keys into it.
+	npm install
+	npm run dev        # run the app
+	npm run build      # build an installer
+
+Keys are stored in an encrypted vault file (Argon2id key derivation, AES-256-GCM) in your app data folder. Copied keys are cleared from the clipboard after 30 seconds, and the vault locks itself after 5 minutes of inactivity. If you forget your master password, the vault cannot be recovered.
 
 Roadmap
 
-	☐︎	Store keys in an encrypted local vault (using a well-tested crypto library, not homemade encryption)
+	☑︎	Store keys in an encrypted local vault (using well-tested crypto libraries, not homemade encryption)
+	☑︎	Desktop app version
 	☐︎	Command line tool: keyvault run loads keys into your terminal session only
 	☐︎	Write keys into a project's .env file with one command
-	☐︎	Desktop app version
 	☐︎	Import from an existing .env
 
 Contributing

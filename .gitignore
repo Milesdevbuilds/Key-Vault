@@ -3,5 +3,3 @@ src-tauri/target/
 src-tauri/gen/
 .env
 .env.*
-.nx/workspace-data
-.nx/migrate-runs

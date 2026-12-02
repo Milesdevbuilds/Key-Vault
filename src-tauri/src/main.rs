@@ -133,6 +133,9 @@ fn create_vault(password: String, app: AppHandle, state: State<AppState>) -> Res
         return Err("Use at least 8 characters.".to_string());
     }
     let path = vault_path(&app)?;
+    if path.exists() {
+        return Err("A vault already exists. Unlock it instead.".to_string());
+    }
     let mut salt = [0u8; 16];
     OsRng.fill_bytes(&mut salt);
     let vault = Vault { key: derive(&password, &salt)?, salt, items: vec![] };
